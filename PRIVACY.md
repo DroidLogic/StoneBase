@@ -1,6 +1,6 @@
 # StoneBase Privacy Notice
 
-Updated September 12, 2026.
+Updated September 24, 2026.
 
 Your game library, SGF files, analyses, comments and configuration are stored
 on the computer running the StoneBase server. If you connect from a phone,
@@ -36,11 +36,30 @@ features, understand operation outcomes and improve the app:
   to your files. Automatic events do not contain exception messages
   or stack traces. The backend fingerprint hashes exception type and a
   limited number of StoneBase code symbols; it excludes message contents.
+- A fixed testing classification: whether the person running this installation
+  marked it as internal testing. That label is set in local configuration and is
+  not inferred from your activity. Unmarked installations report `standard`,
+  and events from older versions remain `unknown`.
+- A startup integrity warning: one fixed warning event per launch when the local
+  database's row counts dropped significantly since the last clean close. It
+  carries only a fixed reason code; table names and row counts stay in the local
+  log.
 - Browser startup, rendering, loading, network and connection failures.
   Browser events include a browser family, browser/Tauri runtime, broad client
   operating-system category and viewport category (`mobile`, `tablet` or `desktop`).
   The client operating system is separate from the server operating system.
   The full user-agent string and URL are not sent.
+
+For engine memory refusals, events also include coarse ranges for the requested
+engine memory estimate (the number you configured), the usable headroom left
+after reserve and commitments, and the start-up and resident-growth
+commitments, plus fixed categories for the memory source, the basis and
+reliability of the memory reading, memory pressure and whether the action was an
+engine test or engine work. These are bounded numbers and fixed tokens, not file
+contents, process paths or memory contents, and they explain why an engine
+launch was refused. Exact memory readings stay in the local diagnostic log. A
+refusal and the failed operation outcome it causes share an operation ID and
+represent one incident.
 
 Older app versions send a smaller set of events, including completed
 analysis with a move-count bucket rather than operation outcomes.
@@ -55,6 +74,7 @@ analysis with a move-count bucket rather than operation outcomes.
 | Event and operation IDs | Random identifiers for correlating operation outcomes and recognizing repeated deliveries. No game ID is included. |
 | App context | App version, operating system, locale, frontend/backend origin, and fixed feature/stage categories. |
 | Engine and entitlement context | Fixed engine category, version when available, tier and entitlement source when available. No engine command, configuration path, license key or account identifier. |
+| Testing classification | A fixed `internal`/`standard` label about the installation, set locally by whoever runs it. It describes no personal behavior and cannot mark itself from a browser. |
 | Country | Cloudflare derives a country code from the network request. StoneBase does not write the raw IP address to its telemetry events or Analytics Engine datasets. |
 
 ### What automatic telemetry does not contain
@@ -65,6 +85,7 @@ analysis with a move-count bucket rather than operation outcomes.
 - Engine commands, engine output, KataGo queries or responses
 - Keystrokes, mouse recordings or window titles
 - Error messages or stack traces
+- Exact memory readings
 - Raw IP addresses
 
 Cloudflare receives the connecting IP address as part of handling HTTPS
@@ -98,8 +119,8 @@ issue, chat or support request.
 
 If you activate a license key, StoneBase contacts
 `https://license.gostonebase.com` to validate and periodically revalidate it.
-That request contains the key and a stable machine fingerprint to enforce
-the license's device limit. License validation is separate from optional
+That request contains the key, a stable machine fingerprint to enforce
+the license's device limit, and an optional device name. License validation is separate from optional
 telemetry and is not disabled by the telemetry preference. Activating a beta
 key also requires validation; this is not limited to paid licenses.
 
