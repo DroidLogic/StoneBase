@@ -1,6 +1,6 @@
 # StoneBase Privacy Notice
 
-Updated September 24, 2026.
+Updated October 15, 2026.
 
 Your game library, SGF files, analyses, comments and configuration are stored
 on the computer running the StoneBase server. If you connect from a phone,
@@ -28,6 +28,12 @@ features, understand operation outcomes and improve the app:
 - Operations requested, started, completed, failed, cancelled or blocked,
   with elapsed time and counts where available. Examples include imports,
   analysis and engine matches. Pausing a match is not reported as completion.
+- Automatic KataGo setup milestones: starting, real engine validation, review,
+  applying settings, and completion, failure or cancellation. We also record
+  whether a first full game analysis with actual engine work completes using
+  that configuration. A random setup operation ID links these outcomes across
+  restarts; configuration matching stays local. No game identifier, configuration
+  hash, engine command or file path is sent.
 - Errors described by fixed reason codes, the affected feature, operation
   stage, HTTP status where relevant, and a diagnostic fingerprint used to
   group similar failures. When available, events also include a fixed error-type
