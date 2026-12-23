@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>Understand your games. Explore the alternatives. Play your next one.</strong><br/>
-  A Go library, KataGo review workspace and engine playground for Windows, macOS and Linux.<br/>
+  Review with KataGo, practice your own mistakes and organize your Go games on Windows, macOS and Linux.<br/>
   Keep everything running on your computer—and review from a phone or tablet on your local network.
 </p>
 
@@ -28,17 +28,27 @@
 
 *Shin Jinseo vs KataGo — SSEN Math & Hankyung Kishin Match, 21 July 2026. Real game data and KataGo analysis.*
 
+## Turn your mistakes into practice
+
+[![Four training screens: the move that lost the game, the same position as an exercise, and a corner life-and-death problem](docs/images/training.jpg)](https://gostonebase.com/#training)
+
+**[Watch the 42-second video](https://gostonebase.com/#training)** · *Example game played by KataGo. The bottom right is a famous corner problem: where does Black play first?*
+
+- **Mistakes from your own games:** StoneBase finds the moves that lost more than 3 points in your analyzed games and asks you for a better one. Then it shows what KataGo preferred.
+- **New life-and-death problems:** created on your computer at three levels, each with a single correct first move. A wrong answer shows why it fails.
+- **Spaced review:** what you miss comes back soon, and what you know comes back less and less often.
+
 ## Start reviewing
 
 1. **[Download the latest release](https://github.com/DroidLogic/StoneBase/releases/latest)** and install the package for your computer.
-2. **Open a game.** Import an SGF from your device or bring in a game from OGS. You can browse the board and variations before configuring an engine.
-3. **Connect KataGo for AI review.** Install a compatible KataGo executable and neural-network file, then select them and an **analysis configuration** in Settings. The [setup guide](https://gostonebase.com/blog/katago-setup-guide/) walks through this for each platform.
+2. **Open a game.** Import an SGF from your device or bring in your games from OGS or Fox Weiqi (野狐). You can browse the board and variations before configuring an engine.
+3. **Connect KataGo for AI review.** The guided setup in Settings chooses a compatible engine for your computer, downloads a strong network and checks that analysis works. Already have KataGo? Select your own executable, network and **analysis configuration** instead. The [setup guide](https://gostonebase.com/blog/katago-setup-guide/) covers both ways.
 
 | Windows (x64) | macOS (Apple Silicon) | Debian / Ubuntu (x64) | Other Linux distributions (x64) |
 |---|---|---|---|
 | `.msi` installer | `.dmg` installer | `.deb` package | `.AppImage` |
 
-The desktop packages include Java. KataGo and other engines are installed separately on the host computer; choose a build and model suited to its hardware. For **Play** mode, add a GTP engine in Settings with its executable, command arguments and GTP configuration.
+The desktop packages include Java. KataGo is not part of the installer: the guided setup downloads it when you ask. On macOS it uses Homebrew, which it installs only with your permission. For **Play** mode, choose **Use installed KataGo** in an engine profile, or add any GTP engine with its executable, command arguments and GTP configuration.
 
 ## Choose your desktop edition
 
@@ -75,7 +85,7 @@ window or graphics problems, the browser download remains available.
 - **Understand move accuracy:** for games marked as analyzed, compare points lost and move quality across the opening, middle game and endgame. Open the detailed report while keeping the board visible.
 - **Play against an engine—or match two engines:** choose any configured GTP engine, pause and resume, swap colors for a rematch, and save the game for review.
 - **Navigate comfortably:** compact move controls, a timeline, autoplay, keyboard shortcuts and wheel navigation. A move tree beside the board and collapsible panels keep the position in view.
-- **Build a useful library:** SGF and OGS imports, categories, public database downloads, exact and similar position search, duplicate merging, batch analysis and ZIP export.
+- **Build a useful library:** SGF, OGS and Fox Weiqi imports, new games brought in when StoneBase starts, categories, public database downloads, exact and similar position search, duplicate merging, batch analysis and ZIP export.
 
 <details>
 <summary>See territory estimation and the accuracy report</summary>
@@ -118,7 +128,7 @@ When beta access ends, the app returns to **Free** unless a valid paid license a
 
 | After beta | Included |
 |---|---|
-| **Free** | Up to 50 games, single-game KataGo analysis, board review, GTP play, SGF/OGS imports and local-network browser access |
+| **Free** | Up to 50 games, single-game KataGo analysis, board review, GTP play, SGF, OGS and Fox Weiqi imports and local-network browser access |
 | **Pro** | Unlimited library, batch analysis and ZIP export, position search, duplicate detection and public database downloads |
 
 Supporter and Max are coming soon. Max is planned to add cloud-hosted KataGo analysis without requiring a local GPU. Cloud analysis is not part of the current open beta. See [plan details](https://gostonebase.com/#pricing).
